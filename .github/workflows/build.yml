@@ -37,7 +37,7 @@ jobs:
       - name: Build
         if: ${{ !inputs.make_key }}
         run: |
-          unzip -qo source.zip -d src
+          unzip -qo *.zip -d src
           cd src
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
